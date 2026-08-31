@@ -5,274 +5,977 @@
     <meta charset="UTF-8" />
     <meta
       name="description"
-      content="The homepage of Sayed Mohammed Nouman, showcasing his experience, projects, and skills"
+      content="Portfolio of Sayed Mohammed Nouman, software engineer working across full-stack web, backend systems, developer tooling, and AI/LLM applications."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:title" content="Sayed Mohammed Nouman - Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack web, backend systems, developer tooling, and AI agents &amp; LLM applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@Skyhero_root" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Archivo+Black&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
     />
 
-    <!-- Todo: Add twitter and opengraph data -->
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <style>
-      header {
-        text-align: center;
+      /* ============ design tokens ============ */
+      :root {
+        --paper: #f2ece0;
+        --paper-card: #f7f3e9;
+        --paper-2: #ece4d3;
+        --paper-3: #e5dcc8;
+        --ink: #1c1917;
+        --ink-faint: #5f574b;
+        --ink-soft: #443d34;
+        --rule: #cfc5b0;
+        --red: #b03a2e;
+        --blue: #2d5c86;
+        --rule-thin: 1px;
+        --rule-thick: 2px;
+        --tilt: -0.7deg;
+        --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+        --display: "Archivo Black", ui-sans-serif, system-ui, sans-serif;
+        --hand: "Caveat", "Comic Sans MS", cursive;
       }
+
+      /* ============ base ============ */
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: var(--mono);
+        background: var(--paper);
+        color: var(--ink);
+        margin: 0;
+        line-height: 1.625;
+        font-size: 0.9rem;
+      }
+      @media (max-width: 640px) {
+        body { font-size: 0.95rem; }
+        .hero-lede, .exp-list li, .proj-desc { font-size: 0.85rem; }
+      }
+      ::selection { background: var(--red); color: var(--paper-card); }
+      a { color: inherit; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ============ grain texture ============ */
+      .texture-grain {
+        z-index: 60;
+        pointer-events: none;
+        opacity: 0.4;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+        position: fixed;
+        inset: 0;
+      }
+
+      /* ============ nav ============ */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border-bottom: var(--rule-thick) solid var(--ink);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 1.25rem;
+        max-width: 1100px;
         margin: 0 auto;
-        padding: 1em;
-        max-width: 750px;
-        background-color: white;
       }
-      h1,
-      h2 {
-        font-family: Arial, Helvetica, sans-serif;
-      }
-      #summary,
-      #main {
-        font-size: 1.1em;
-        margin-bottom: 1em;
-      }
-      #cv {
-        text-align: center;
-        margin: 1.5em 0;
-      }
-      li {
-        margin: 0.3em 0;
-      }
-      footer {
-        text-align: center;
-        margin-top: 2em;
-        padding: 1em 0;
-        border-top: 1px solid #ddd;
-        color: #666;
-        font-size: 0.9em;
-      }
-      footer p {
-        margin: 0.5em 0;
-      }
-      footer a {
-        color: #666;
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
         text-decoration: none;
       }
-      footer a:hover {
-        text-decoration: underline;
+      .brand-mark {
+        width: 2rem;
+        height: 2rem;
+        display: grid;
+        place-items: center;
+        background: var(--ink);
+        color: var(--paper-card);
+        font-family: var(--display);
+        font-size: 0.7rem;
+        border-radius: 0.375rem;
+      }
+      .brand-name {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      .nav-links { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-soft);
+        transition: color 0.15s;
+      }
+      .nav-links a:hover { color: var(--red); }
+
+      /* ============ hero ============ */
+      .hero {
+        border-bottom: var(--rule-thick) solid var(--ink);
+        padding: 4.5rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: var(--rule-thin) solid var(--ink);
+        background: var(--paper-card);
+        padding: 0.35rem 0.75rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 1.5rem;
+      }
+      .ping {
+        position: relative;
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--red);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .ping::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--red);
+        animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      @keyframes ping {
+        0% { transform: scale(1); opacity: 0.7; }
+        75%, 100% { transform: scale(2.4); opacity: 0; }
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        line-height: 1.05;
+        margin: 0 0 1rem;
+        letter-spacing: -0.01em;
+      }
+      .hero h1 .accent { color: var(--red); }
+      .hero-role {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--ink-soft);
+        margin: 0 0 1.25rem;
+      }
+      .hero-lede {
+        max-width: 34rem;
+        color: var(--ink-soft);
+        margin: 0 0 2rem;
+      }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        padding: 0.7rem 1.1rem;
+        border: var(--rule-thick) solid var(--ink);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+      .btn-solid { background: var(--ink); color: var(--paper-card); }
+      .btn-ghost { background: var(--paper-card); color: var(--ink); }
+
+      .hero-card {
+        background: var(--paper-card);
+        border: var(--rule-thick) solid var(--ink);
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: 1.5rem;
+        transform: rotate(var(--tilt));
+        position: relative;
+      }
+      .hero-card .hand {
+        font-family: var(--hand);
+        font-size: 1.35rem;
+        color: var(--red);
+        position: absolute;
+        top: -1.4rem;
+        right: 0.5rem;
+        transform: rotate(2deg);
+      }
+      .avatar {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: var(--rule-thin) solid var(--rule);
+        background: var(--paper-2);
+        display: block;
+      }
+      .hero-card-meta {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: var(--rule-thin) dashed var(--rule);
+        font-size: 0.72rem;
+      }
+      .hero-card-meta a { color: var(--blue); text-decoration: none; }
+      .hero-card-meta a:hover { text-decoration: underline; }
+
+      /* ============ sections ============ */
+      section { padding: 3.5rem 0; border-bottom: var(--rule-thin) solid var(--rule); }
+      .section-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+      .section-num {
+        font-family: var(--display);
+        font-size: 0.95rem;
+        color: var(--red);
+        letter-spacing: 0.05em;
+      }
+      .section-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        margin: 0;
+      }
+      .section-sub { color: var(--ink-faint); font-size: 0.78rem; margin: 0.5rem 0 0; }
+
+      /* philosophy */
+      .philosophy {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+      .philosophy h3 {
+        font-family: var(--display);
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin: 0;
+      }
+      .philosophy h3 em { font-family: var(--hand); font-style: normal; color: var(--red); }
+      .philosophy-body p { color: var(--ink-soft); margin: 0 0 1rem; }
+      .philosophy-body p:last-child { margin-bottom: 0; }
+
+      /* experience */
+      .exp-item {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        gap: 2rem;
+        padding: 1.75rem 0;
+        border-top: var(--rule-thin) dashed var(--rule);
+      }
+      .exp-item:first-of-type { border-top: none; padding-top: 0; }
+      .exp-when {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-faint);
+        line-height: 1.625;
+        padding-top: 0.2rem;
+      }
+      .exp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; }
+      .exp-role { font-size: 1rem; font-weight: 700; margin: 0; }
+      .exp-org { font-size: 0.78rem; color: var(--ink-faint); }
+      .exp-org a { color: var(--blue); text-decoration: none; }
+      .exp-org a:hover { text-decoration: underline; }
+      .exp-list { margin: 0.9rem 0 0; padding: 0; list-style: none; }
+      .exp-list li {
+        position: relative;
+        padding-left: 1.25rem;
+        margin: 0.45rem 0;
+        color: var(--ink-soft);
+      }
+      .exp-list li::before {
+        content: "■";
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 0.55rem;
+        color: var(--red);
+      }
+
+      /* projects */
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      .proj-card {
+        background: var(--paper-card);
+        border: var(--rule-thin) solid var(--ink);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        position: relative;
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .proj-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+      .proj-card:nth-child(3n) { transform: rotate(0.4deg); }
+      .proj-card:nth-child(3n):hover { transform: translate(-2px, -2px) rotate(0.4deg); }
+      .proj-card:nth-child(3n+2) { transform: rotate(-0.4deg); }
+      .proj-card:nth-child(3n+2):hover { transform: translate(-2px, -2px) rotate(-0.4deg); }
+      /* lone last card spans the full row so the grid ends flush */
+      .proj-card:last-child:nth-child(3n+1) {
+        grid-column: 1 / -1;
+        transform: none;
+        max-width: 34rem;
+      }
+      .proj-card:last-child:nth-child(3n+1):hover { transform: translate(-2px, -2px); }
+      .proj-badge-row { display: flex; gap: 0.5rem; align-items: center; }
+      .badge {
+        font-size: 0.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        padding: 0.15rem 0.45rem;
+        border: var(--rule-thin) solid var(--ink);
+      }
+      .badge-live { background: var(--red); color: var(--paper-card); border-color: var(--red); }
+      .badge-emu { background: var(--ink); color: var(--paper-card); }
+      .proj-title { font-size: 0.95rem; font-weight: 700; margin: 0; }
+      .proj-tag { font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.1em; }
+      .proj-desc { font-size: 0.78rem; color: var(--ink-soft); margin: 0; flex: 1; }
+      .proj-links { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.7rem; }
+      .proj-links a { color: var(--blue); text-decoration: none; font-weight: 700; }
+      .proj-links a:hover { text-decoration: underline; }
+
+      /* skills */
+      .skills-group { margin-bottom: 2rem; }
+      .skills-group:last-child { margin-bottom: 0; }
+      .skills-group-title {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--ink-faint);
+        margin: 0 0 0.85rem;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .chip {
+        background: var(--paper-card);
+        border: var(--rule-thin) solid var(--rule);
+        padding: 0.3rem 0.7rem;
+        font-size: 0.72rem;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .chip:hover { border-color: var(--ink); background: var(--paper-2); }
+      .chip-accent { background: var(--ink); color: var(--paper-card); border-color: var(--ink); }
+
+      /* education + interests */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+      .note-card {
+        background: var(--paper-card);
+        border: var(--rule-thin) solid var(--rule);
+        border-left: var(--rule-thick) solid var(--red);
+        padding: 1.25rem;
+      }
+      .note-card p { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
+      .note-card strong { color: var(--ink); }
+
+      /* contact */
+      .contact { text-align: center; border-bottom: none; }
+      .contact-inner {
+        border: var(--rule-thick) solid var(--ink);
+        background: var(--paper-card);
+        box-shadow: 8px 8px 0 var(--ink);
+        padding: 3rem 2rem;
+        max-width: 40rem;
+        margin: 0 auto;
+      }
+      .contact h3 {
+        font-family: var(--display);
+        font-size: 1.8rem;
+        margin: 0 0 0.75rem;
+      }
+      .contact p { color: var(--ink-soft); margin: 0 0 1.75rem; }
+      .contact .hand-note {
+        font-family: var(--hand);
+        font-size: 1.25rem;
+        color: var(--red);
+        display: block;
+        margin-top: 1.25rem;
+      }
+
+      /* why-so-plain */
+      .plain {
+        border-bottom: none;
+        padding-bottom: 1.5rem;
+      }
+      .plain-card {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border: var(--rule-thin) dashed var(--rule);
+        padding: 1rem 1.25rem;
+        font-size: 0.75rem;
+        color: var(--ink-faint);
+      }
+      .plain-card code {
+        background: var(--paper-2);
+        padding: 0.1rem 0.4rem;
+        border: var(--rule-thin) solid var(--rule);
+      }
+
+      /* footer */
+      footer {
+        border-top: var(--rule-thick) solid var(--ink);
+        padding: 1.75rem 0;
+        font-size: 0.7rem;
+        color: var(--ink-faint);
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+      .footer-links a { text-decoration: none; font-weight: 700; letter-spacing: 0.08em; }
+      .footer-links a:hover { color: var(--red); }
+
+      /* rise-in animation */
+      .rise {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise-in 0.55s ease-out forwards;
+      }
+      @keyframes rise-in {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ============ responsive ============ */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        .hero-card { max-width: 22rem; }
+        .philosophy { grid-template-columns: 1fr; gap: 1.5rem; }
+        .proj-grid { grid-template-columns: 1fr 1fr; }
+        .two-col { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .nav-inner { padding: 0.6rem 1rem; }
+        .brand-name { display: none; }
+        .nav-links { gap: 0.6rem; }
+        .nav-links a { font-size: 0.62rem; letter-spacing: 0.1em; }
+        .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+        .proj-grid { grid-template-columns: 1fr; }
+        .hero { padding: 3rem 0 2.5rem; }
+        .hero-card { transform: none; }
+        .contact-inner { padding: 2.25rem 1.5rem; box-shadow: 5px 5px 0 var(--ink); }
+        .proj-card, .proj-card:nth-child(3n), .proj-card:nth-child(3n+2) { transform: none; }
+        .proj-card:last-child:nth-child(3n+1) { grid-column: auto; max-width: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rise { animation: none; opacity: 1; transform: none; }
+        .ping::after { animation: none; }
+        html { scroll-behavior: auto; }
       }
     </style>
   </head>
 
   <body>
-    <header>
-      <h1>
-        Sayed Mohammed Nouman - Software Engineer | Full-Stack | AI &amp; LLM
-      </h1>
-      <p>
-        <a href="mailto:skyhero.code@gmail.com">skyhero.code@gmail.com</a> | |
-        Twitter:
-        <a href="https://twitter.com/Skyhero_root" target="_blank"
-          >@Skyhero_root</a
-        >
-      </p>
+    <div class="texture-grain"></div>
+
+    <nav>
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">SN</span>
+          <span class="brand-name">S.M. Nouman</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="rise">
+          <div class="availability">
+            <span class="ping"></span>
+            Open to SDE / AI Platform / Solutions Engineer roles
+          </div>
+          <h1>Hi, I'm Sayed<br />Mohammed <span class="accent">Nouman.</span></h1>
+          <p class="hero-role">Software Engineer • Full-Stack • AI &amp; LLM</p>
+          <p class="hero-lede">
+            I build production systems across the stack: enterprise ERP, real-time
+            IoT platforms, and agentic AI apps with Google ADK + Gemini. I care about
+            clean architecture, performance, and shipping things that survive contact
+            with real users.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-solid" href="mailto:skyhero.code@gmail.com">Let's talk</a>
+            <a class="btn btn-ghost" href="resume.pdf" target="_blank">View Resume</a>
+          </div>
+        </div>
+
+        <aside class="hero-card rise" style="animation-delay: 0.1s">
+          <span class="hand">that's me →</span>
+          <img
+            class="avatar"
+            src="https://avatars.githubusercontent.com/Skyhero-alt"
+            alt="Sayed Mohammed Nouman"
+          />
+          <div class="hero-card-meta">
+            <span>B.E. Information Technology, Mumbai</span>
+            <span
+              >Email:
+              <a href="mailto:skyhero.code@gmail.com">skyhero.code@gmail.com</a></span
+            >
+            <span
+              >Twitter:
+              <a href="https://twitter.com/Skyhero_root" target="_blank"
+                >@Skyhero_root</a
+              ></span
+            >
+            <span
+              >GitHub:
+              <a href="https://github.com/skyhero-alt" target="_blank"
+                >@skyhero-alt</a
+              ></span
+            >
+          </div>
+        </aside>
+      </div>
     </header>
 
     <main>
-      <div id="cv">
-        [ <a href="resume.pdf" target="_blank">My CV / Resume</a> ]
-      </div>
+      <section id="about">
+        <div class="wrap">
+          <div class="section-head rise">
+            <span class="section-num">01</span>
+            <h2 class="section-label">Engineering Philosophy</h2>
+          </div>
+          <div class="philosophy">
+            <h3 class="rise">
+              I don't just write code. I build <em>systems that hold up</em>.
+            </h3>
+            <div class="philosophy-body rise" style="animation-delay: 0.05s">
+              <p>
+                My work spans enterprise ERP systems, IoT dashboards, inventory
+                management platforms, and AI-powered tooling. I enjoy solving complex
+                problems and building efficient, user-friendly systems.
+              </p>
+              <p>
+                Lately I've been shipping agentic applications with Google ADK and
+                Gemini, and exploring Web3 on the side: School of Solana, devnet
+                smart contracts in Anchor, and dApp design patterns.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div id="summary">
-        <p>
-          <em>Currently open to Software Engineer, AI Platform, and Solutions
-          Engineer roles — India-based or remote.</em>
-        </p>
+      <section id="experience">
+        <div class="wrap">
+          <div class="section-head rise">
+            <span class="section-num">02</span>
+            <h2 class="section-label">Work Experience</h2>
+          </div>
 
-        <p>
-          Hi! I'm <strong>Sayed Mohammed Nouman</strong>, a software engineer
-          with experience in full-stack web development, backend systems,
-          developer tooling, and building AI agents &amp; LLM applications.
-        </p>
+          <article class="exp-item rise">
+            <div class="exp-when">Aug '24 - Present</div>
+            <div>
+              <div class="exp-head">
+                <h3 class="exp-role">Associate Software Engineer</h3>
+                <span class="exp-org"><a href="https://www.qad.com/" target="_blank">QAD Inc.</a></span>
+              </div>
+              <ul class="exp-list">
+                <li>
+                  Build, maintain, and release financial features across multiple
+                  country-specific ERP packages, covering both customer-facing
+                  country releases and internal development builds
+                </li>
+                <li>
+                  Work across the full ERP stack (.NET desktop client, web client,
+                  and Progress 4GL (ABL) backend), shipping features for enterprise
+                  customers across regions
+                </li>
+                <li>
+                  Built a prepayment-tracking module surfacing tax and consumed
+                  amounts, improving financial transparency for international users
+                </li>
+                <li>
+                  Automated web-ERP regression testing with Selenium and resolved
+                  country-specific financial-reporting/compliance defects
+                </li>
+              </ul>
+            </div>
+          </article>
 
-        <p>
-          I've worked on enterprise ERP systems, IoT dashboards, inventory
-          management platforms, and AI-powered tools. Lately I've been shipping
-          agentic apps with Google ADK + Gemini. I enjoy solving complex
-          problems and building efficient, user-friendly systems.
-        </p>
-      </div>
+          <article class="exp-item rise">
+            <div class="exp-when">Aug '23 - May '24</div>
+            <div>
+              <div class="exp-head">
+                <h3 class="exp-role">Software Intern</h3>
+                <span class="exp-org">TIFR</span>
+              </div>
+              <ul class="exp-list">
+                <li>
+                  Architected IT inventory management system from scratch, handling
+                  complete asset lifecycle management and implementing automated
+                  tracking workflows
+                </li>
+                <li>
+                  LAMP stack with CodeIgniter4, Alpine.js, and Docker deployment with
+                  focus on clean architecture and maintainable code
+                </li>
+                <li>
+                  Optimized database performance through strategic indexing and
+                  implemented automated workflows for asset management processes
+                </li>
+              </ul>
+            </div>
+          </article>
 
-      <div id="main">
-        <h2>Recent Work</h2>
-        <ul>
-          <li>
-            <strong>Associate Software Engineer</strong> @ QAD Inc.
-            <span class="metric">(Aug '24 - Present)</span>
-            <ul>
-              <li>
-                Build, maintain, and release financial features across multiple
-                country-specific ERP packages — covering both customer-facing
-                country releases and internal development builds
-              </li>
-              <li>
-                Work across the full ERP stack — .NET desktop client, web client,
-                and Progress 4GL (ABL) backend — shipping features for enterprise
-                customers across regions
-              </li>
-              <li>
-                Built a prepayment-tracking module surfacing tax and consumed
-                amounts, improving financial transparency for international users
-              </li>
-              <li>
-                Automated web-ERP regression testing with Selenium and resolved
-                country-specific financial-reporting/compliance defects
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>Software Intern</strong> @ TIFR
-            <span class="metric">(Aug '23 - May '24)</span>
-            <ul>
-              <li>
-                Architected IT inventory management system from scratch,
-                handling complete asset lifecycle management and implementing
-                automated tracking workflows
-              </li>
-              <li>
-                LAMP stack with CodeIgniter4, Alpine.js, and Docker deployment
-                with focus on clean architecture and maintainable code
-              </li>
-              <li>
-                Optimized database performance through strategic indexing and
-                implemented automated workflows for asset management processes
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>Web Development Intern</strong> @ TechNode
-            <span class="metric">(May '23 - Oct '23)</span>
-            <ul>
-              <li>
-                Built real-time IoT monitoring dashboard to serve 100+ devices
-                with comprehensive device health monitoring and data analytics
-              </li>
-              <li>
-                Ingested device telemetry over MQTT and brokered it across
-                services with RabbitMQ; Next.js, Socket.io, and microservices
-                architecture for scalable real-time data processing
-              </li>
-              <li>
-                Implemented live data visualization and alerting systems,
-                optimizing rendering to cut RAM usage by ~50% on large datasets
-              </li>
-            </ul>
-          </li>
-        </ul>
+          <article class="exp-item rise">
+            <div class="exp-when">May '23 - Oct '23</div>
+            <div>
+              <div class="exp-head">
+                <h3 class="exp-role">Web Development Intern</h3>
+                <span class="exp-org">TechNode</span>
+              </div>
+              <ul class="exp-list">
+                <li>
+                  Built real-time IoT monitoring dashboard to serve 100+ devices with
+                  comprehensive device health monitoring and data analytics
+                </li>
+                <li>
+                  Ingested device telemetry over MQTT and brokered it across services
+                  with RabbitMQ; Next.js, Socket.io, and microservices architecture
+                  for scalable real-time data processing
+                </li>
+                <li>
+                  Implemented live data visualization and alerting systems, optimizing
+                  rendering to cut RAM usage by ~50% on large datasets
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
 
-        <section id="projects">
-          <h2>Projects</h2>
+      <section id="projects">
+        <div class="wrap">
+          <div class="section-head rise">
+            <span class="section-num">03</span>
+            <h2 class="section-label">Selected Works</h2>
+            <p class="section-sub">
+              A curated collection of systems and applications I've engineered.
+            </p>
+          </div>
 
-          <ul>
-            <li>
-              <a
-                href="https://github.com/Skyhero-alt/BubbleBI"
-                target="_blank"
-                >BubbleBI</a
-              >
-              – AI agent (Google ADK + Gemini) that turns any CSV into an
-              interactive dashboard; add, remove, or modify charts and surface
-              insights in natural language. Python + FastAPI backend, React +
-              Vite frontend.
-            </li>
-            <li>
-              <a
-                href="https://promokit-frontend.vercel.app/"
-                target="_blank"
-                >PromoKit</a
-              >
-              – Developer-first coupon &amp; promotion engine; a ~19k-LOC
-              TypeScript monorepo with a NestJS + Fastify API, Next.js dashboard,
-              and Remotion video renderer.
-            </li>
-            <li>
-              <a
-                href="https://github.com/Skyhero-alt/Sky8-emu.js"
-                target="_blank"
-                >Sky8-emu.js</a
-              >
-              – A web-based CHIP-8 emulator with web interface for classic 8-bit
-              gaming.
-            </li>
-            <li>
-              <a href="https://github.com/omkar-here/couponzo" target="_blank"
-                >Couponzo</a
-              >
-              – Web app for businesses to manage and distribute digital coupons.
-            </li>
-            <li>
-              <a
-                href="https://github.com/skyhero-alt/another-yt-cli"
-                target="_blank"
-                >Another-yt-cli</a
-              >
-              – Python CLI tool for YouTube video search and playback.
-            </li>
-            <li>
-              <a href="https://github.com/skyhero-alt/skybot" target="_blank"
-                >SkyBot</a
-              >
-              – Discord bot with modular commands and automation features.
-            </li>
-            <li>
-              <a href="https://github.com/skyhero-alt/flowtime" target="_blank"
-                >FlowTime</a
-              >
-              – Java Swing app with a customizable Pomodoro-style timer.
-            </li>
-          </ul>
-          <p>
+          <div class="proj-grid">
+            <article class="proj-card rise">
+              <div class="proj-badge-row">
+                <span class="badge badge-live">AI</span>
+                <span class="badge">Python</span>
+              </div>
+              <div>
+                <h3 class="proj-title">BubbleBI</h3>
+                <p class="proj-tag">AI Agent · CSV → Dashboard</p>
+              </div>
+              <p class="proj-desc">
+                AI agent (Google ADK + Gemini) that turns any CSV into an interactive
+                dashboard; add, remove, or modify charts and surface insights in
+                natural language. Python + FastAPI backend, React + Vite frontend.
+              </p>
+              <div class="proj-links">
+                <a href="https://github.com/Skyhero-alt/BubbleBI" target="_blank">Source →</a>
+              </div>
+            </article>
+
+            <article class="proj-card rise" style="animation-delay: 0.05s">
+              <div class="proj-badge-row">
+                <span class="badge badge-live">Live</span>
+                <span class="badge">TypeScript</span>
+              </div>
+              <div>
+                <h3 class="proj-title">PromoKit</h3>
+                <p class="proj-tag">Coupon &amp; Promotion Engine</p>
+              </div>
+              <p class="proj-desc">
+                Developer-first coupon &amp; promotion engine; a ~19k-LOC TypeScript
+                monorepo with a NestJS + Fastify API, Next.js dashboard, and Remotion
+                video renderer.
+              </p>
+              <p class="proj-tag" style="margin: 0; font-size: 0.65rem; color: var(--ink-faint);">Playground only, sample data</p>
+              <div class="proj-links">
+                <a href="https://promokit-frontend.vercel.app/" target="_blank">Visit →</a>
+              </div>
+            </article>
+
+            <article class="proj-card rise" style="animation-delay: 0.1s">
+              <div class="proj-badge-row">
+                <span class="badge badge-emu">Emulator</span>
+                <span class="badge">JavaScript</span>
+              </div>
+              <div>
+                <h3 class="proj-title">Sky8-emu.js</h3>
+                <p class="proj-tag">CHIP-8 Emulator · Web</p>
+              </div>
+              <p class="proj-desc">
+                A web-based CHIP-8 emulator with web interface for classic 8-bit
+                gaming, with CPU, display, and input implemented from scratch in
+                JavaScript.
+              </p>
+              <div class="proj-links">
+                <a href="https://github.com/Skyhero-alt/Sky8-emu.js" target="_blank">Source →</a>
+              </div>
+            </article>
+
+            <article class="proj-card rise">
+              <div class="proj-badge-row">
+                <span class="badge">Web App</span>
+                <span class="badge">Full-Stack</span>
+              </div>
+              <div>
+                <h3 class="proj-title">Couponzo</h3>
+                <p class="proj-tag">Coupon Distribution Platform</p>
+              </div>
+              <p class="proj-desc">
+                Web app for businesses to manage and distribute digital coupons.
+              </p>
+              <div class="proj-links">
+                <a href="https://github.com/omkar-here/couponzo" target="_blank">Source →</a>
+              </div>
+            </article>
+
+            <article class="proj-card rise" style="animation-delay: 0.05s">
+              <div class="proj-badge-row">
+                <span class="badge">CLI</span>
+                <span class="badge">Python</span>
+              </div>
+              <div>
+                <h3 class="proj-title">Another-yt-cli</h3>
+                <p class="proj-tag">YouTube CLI Tool</p>
+              </div>
+              <p class="proj-desc">
+                Python CLI tool for YouTube video search and playback.
+              </p>
+              <div class="proj-links">
+                <a href="https://github.com/skyhero-alt/another-yt-cli" target="_blank">Source →</a>
+              </div>
+            </article>
+
+            <article class="proj-card rise" style="animation-delay: 0.1s">
+              <div class="proj-badge-row">
+                <span class="badge">Bot</span>
+                <span class="badge">Automation</span>
+              </div>
+              <div>
+                <h3 class="proj-title">SkyBot</h3>
+                <p class="proj-tag">Discord Bot</p>
+              </div>
+              <p class="proj-desc">
+                Discord bot with modular commands and automation features.
+              </p>
+              <div class="proj-links">
+                <a href="https://github.com/skyhero-alt/skybot" target="_blank">Source →</a>
+              </div>
+            </article>
+
+            <article class="proj-card rise">
+              <div class="proj-badge-row">
+                <span class="badge">Desktop</span>
+                <span class="badge">Java</span>
+              </div>
+              <div>
+                <h3 class="proj-title">FlowTime</h3>
+                <p class="proj-tag">Pomodoro Timer</p>
+              </div>
+              <p class="proj-desc">
+                Java Swing app with a customizable Pomodoro-style timer.
+              </p>
+              <div class="proj-links">
+                <a href="https://github.com/skyhero-alt/flowtime" target="_blank">Source →</a>
+              </div>
+            </article>
+          </div>
+
+          <p style="margin-top: 2rem; font-size: 0.78rem; color: var(--ink-faint)">
             See more on
-            <a href="https://github.com/skyhero-alt" target="_blank"
-              >my GitHub</a
-            >.
+            <a href="https://github.com/skyhero-alt" target="_blank" style="color: var(--blue)">my GitHub</a>
+            →
           </p>
-        </section>
+        </div>
+      </section>
 
-        <h2>Technologies</h2>
-        <p>
-          JavaScript/TypeScript, Python, Java, C++, React, Next.js, Node.js,
-          NestJS, Fastify, FastAPI, Flask, Drizzle ORM, PostgreSQL, MongoDB,
-          Docker, RabbitMQ, MQTT, AWS, Supabase, GitHub Actions, Selenium,
-          Google ADK, Gemini, Solana, Anchor
-        </p>
+      <section id="skills">
+        <div class="wrap">
+          <div class="section-head rise">
+            <span class="section-num">04</span>
+            <h2 class="section-label">Core Stack</h2>
+            <p class="section-sub">
+              Technologies and tools I use to build scalable systems.
+            </p>
+          </div>
 
-        <h2>Education</h2>
-        <p>
-          <strong>Bachelor of Engineering in IT</strong> – M.H. Saboo Siddik
-          College of Engineering, Mumbai (2020–2024) | CGPA 8.3.
-        </p>
+          <div class="skills-group rise">
+            <h3 class="skills-group-title">Languages</h3>
+            <div class="chips">
+              <span class="chip chip-accent">JavaScript</span>
+              <span class="chip chip-accent">TypeScript</span>
+              <span class="chip chip-accent">Python</span>
+              <span class="chip">Java</span>
+              <span class="chip">C++</span>
+              <span class="chip">Progress 4GL (ABL)</span>
+            </div>
+          </div>
 
-        <h2>Interests</h2>
-        <p>
-          Also exploring Web3/Solana — School of Solana, devnet smart contracts
-          in Anchor, and dApp design patterns.
-        </p>
+          <div class="skills-group rise" style="animation-delay: 0.05s">
+            <h3 class="skills-group-title">Frontend &amp; Backend</h3>
+            <div class="chips">
+              <span class="chip">React</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">NestJS</span>
+              <span class="chip">Fastify</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">Flask</span>
+              <span class="chip">Drizzle ORM</span>
+              <span class="chip">.NET</span>
+            </div>
+          </div>
 
-        <section id="philosophy">
-          <h2>Why So Plain?</h2>
-          <p>
-            This site is light by design, just HTML. You can
-            <code> curl -L https://skyhero.me </code> to read it. Speed,
-            clarity, simplicity — that is the philosophy.
-          </p>
-        </section>
-      </div>
+          <div class="skills-group rise" style="animation-delay: 0.1s">
+            <h3 class="skills-group-title">Data &amp; Messaging</h3>
+            <div class="chips">
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">RabbitMQ</span>
+              <span class="chip">MQTT</span>
+            </div>
+          </div>
+
+          <div class="skills-group rise" style="animation-delay: 0.15s">
+            <h3 class="skills-group-title">Cloud, DevOps &amp; AI</h3>
+            <div class="chips">
+              <span class="chip">AWS</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Supabase</span>
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Selenium</span>
+              <span class="chip chip-accent">Google ADK</span>
+              <span class="chip chip-accent">Gemini</span>
+            </div>
+          </div>
+
+          <div class="skills-group rise" style="animation-delay: 0.2s">
+            <h3 class="skills-group-title">Exploring</h3>
+            <div class="chips">
+              <span class="chip">Solana</span>
+              <span class="chip">Anchor</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head rise">
+            <span class="section-num">05</span>
+            <h2 class="section-label">Education &amp; Interests</h2>
+          </div>
+          <div class="two-col">
+            <div class="note-card rise">
+              <p>
+                <strong>Bachelor of Engineering in IT</strong><br />
+                M.H. Saboo Siddik College of Engineering, Mumbai (2020-2024)<br />
+                CGPA 8.3
+              </p>
+            </div>
+            <div class="note-card rise" style="animation-delay: 0.05s; border-left-color: var(--blue)">
+              <p>
+                <strong>Currently exploring</strong><br />
+                Web3 / Solana: School of Solana, devnet smart contracts in Anchor,
+                and dApp design patterns.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="wrap">
+          <div class="contact-inner rise">
+            <h3>Let's build together.</h3>
+            <p>
+              Always open to discussing product architecture, full-stack systems, AI
+              agents, or new opportunities. Let's make something exceptional.
+            </p>
+            <a class="btn btn-solid" href="mailto:skyhero.code@gmail.com">Get in touch</a>
+            <span class="hand-note">or just curl it, your choice.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="plain">
+        <div class="wrap">
+          <div class="plain-card rise">
+            <span>
+              Why so plain? Still just HTML, no framework, no build step. Speed,
+              clarity, simplicity.
+            </span>
+            <span
+              >Try:
+              <code> curl -L https://skyhero.me </code></span
+            >
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
-      <p>
-        © 2026 Sayed Mohammed Nouman |
-        <a href="mailto:skyhero.code@gmail.com">Email</a> |
-        <a href="https://twitter.com/Skyhero_root" target="_blank">Twitter</a> |
-        <a href="https://github.com/skyhero-alt" target="_blank">GitHub</a>
-      </p>
+      <div class="wrap footer-inner">
+        <span>© 2026 Sayed Mohammed Nouman</span>
+        <div class="footer-links">
+          <a href="mailto:skyhero.code@gmail.com">Email</a>
+          <a href="https://twitter.com/Skyhero_root" target="_blank">Twitter</a>
+          <a href="https://github.com/skyhero-alt" target="_blank">GitHub</a>
+          <a href="resume.pdf" target="_blank">Resume</a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
